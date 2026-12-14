@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ISLANDIA // 島嶼拓荒模擬 — 遊戲展示網站</title>
+  <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+  <!-- 頂部極簡導覽列 -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#showcase" class="brand">ISLANDIA<span>.DEV</span></a>
+      <nav class="nav-links">
+        <a href="#showcase">展示畫面</a>
+        <a href="#about">遊戲介紹</a>
+        <a href="#demo">線上試玩</a>
+        <a href="#download">下載專區</a>
+        <a href="#contact">聯絡方式</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. 展示畫面 (Showcase / Hero + Gallery) -->
+    <section id="showcase" class="section showcase-section">
+      <div class="container">
+        <div class="hero-content">
+          <p class="eyebrow">VERSION 1.0 // GAME SHOWCASE</p>
+          <h1>探索未知群島，構築你的生態聚落</h1>
+          <p class="subtitle">結合資源採集、建築規劃與航海探索的極簡策略模擬遊戲。</p>
+          <div class="hero-actions">
+            <a href="#demo" class="btn btn-primary">立即試玩</a>
+            <a href="#download" class="btn btn-outline">下載遊戲</a>
+          </div>
+        </div>
+
+        <!-- 主視覺畫面展示框 (可替換為你的遊戲實機截圖 <img>) -->
+        <div class="media-frame">
+          <div class="media-viewport" id="main-preview">
+            <div class="preview-placeholder">
+              <span class="badge">16:9 實機畫面預覽</span>
+              <h2 id="preview-title">主島聚落鳥瞰圖</h2>
+              <p id="preview-desc">建築血量與地基融合的無干擾介面設計，專注於島嶼地形與資源配置。</p>
+            </div>
+          </div>
+          <!-- 縮圖切換列 -->
+          <div class="thumbnail-strip">
+            <button class="thumb active" data-title="主島聚落鳥瞰圖" data-desc="建築血量與地基融合的無干擾介面設計，專注於島嶼地形與資源配置。">01 / 聚落建設</button>
+            <button class="thumb" data-title="遠洋航海與資源探索" data-desc="派遣船隻前往未開發島嶼，採集古木與魔岩等稀有建築素材。">02 / 航海探索</button>
+            <button class="thumb" data-title="直覺式建築放置預覽" data-desc="半透明綠光與紅光即時回饋地形合法性，消除多餘網格線干擾。">03 / 建造系統</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 遊戲介紹 (About & Features) -->
+    <section id="about" class="section border-top">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-num">01</span>
+          <h2>遊戲介紹</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-lead">
+            <p>這是一款強調「低視覺負擔」與「高策略自由度」的島嶼經營作品。我們移除了傳統策略遊戲繁雜的數值面板與教學文字框，讓環境視覺與建築狀態直接傳達資訊。</p>
+          </div>
+          <div class="feature-list">
+            <div class="feature-item">
+              <h3>極簡無框介面</h3>
+              <p>將耐久度與資源狀態整合進建築地基與懸停標籤，保留純粹的視覺沉浸感。</p>
+            </div>
+            <div class="feature-item">
+              <h3>多島嶼資源循環</h3>
+              <p>從物資穀倉、藥草小屋到林地莊園，建立跨海域的自動化生產與人口成長鏈。</p>
+            </div>
+            <div class="feature-item">
+              <h3>輕量化引擎架構</h3>
+              <p>針對中低階硬體最佳化記憶體佔用，流暢運行無負擔。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 試玩區塊 (Interactive Mini Demo) -->
+    <section id="demo" class="section border-top">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <h2>網頁互動試玩</h2>
+        </div>
+        <p class="section-desc">直接在瀏覽器體驗建築配置與資源生產核心機制（點擊下方空地放置建築）。</p>
+
+        <div class="demo-box">
+          <div class="demo-hud">
+            <div class="hud-stat">古木 <strong id="res-wood">120</strong></div>
+            <div class="hud-stat">魔岩 <strong id="res-stone">80</strong></div>
+            <div class="hud-stat">聚落人口 <strong id="res-pop">5</strong></div>
+            <div class="hud-controls">
+              <button class="build-type active" data-type="granary" data-cost-wood="30" data-cost-stone="10" data-pop="3">物資穀倉 (30木/10岩)</button>
+              <button class="build-type" data-type="herb" data-cost-wood="20" data-cost-stone="20" data-pop="2">藥草小屋 (20木/20岩)</button>
+              <button class="build-type" data-type="manor" data-cost-wood="50" data-cost-stone="40" data-pop="6">林地莊園 (50木/40岩)</button>
+              <button id="reset-demo" class="btn-reset">重置島嶼</button>
+            </div>
+          </div>
+
+          <!-- 6x3 簡易島嶼建造網格 -->
+          <div class="island-grid" id="island-grid"></div>
+          <p class="demo-feedback" id="demo-feedback">選擇上方建築類型後，點擊島嶼地塊進行建造。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 下載畫面 (Download) -->
+    <section id="download" class="section border-top">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-num">03</span>
+          <h2>下載畫面</h2>
+        </div>
+        <div class="download-grid">
+          <div class="download-card">
+            <div class="platform-tag">WINDOWS 10 / 11 (64-BIT)</div>
+            <h3>PC 完整安裝版</h3>
+            <p class="version-meta">版本 v1.0.2 ・ 檔案大小 485 MB</p>
+            <ul class="spec-list">
+              <li>處理器：Intel Core i5 或同級以上</li>
+              <li>記憶體：8 GB RAM</li>
+              <li>顯示卡：支援 DirectX 11</li>
+            </ul>
+            <button class="btn btn-primary full-width download-trigger" data-platform="Windows (v1.0.2)">下載 Windows 版 (.zip)</button>
+          </div>
+
+          <div class="download-card">
+            <div class="platform-tag">MACOS 12+ (APPLE SILICON / INTEL)</div>
+            <h3>macOS 通用版</h3>
+            <p class="version-meta">版本 v1.0.2 ・ 檔案大小 510 MB</p>
+            <ul class="spec-list">
+              <li>處理器：Apple M1 / Intel Core i5 以上</li>
+              <li>記憶體：8 GB RAM</li>
+              <li>顯示卡：支援 Metal API</li>
+            </ul>
+            <button class="btn btn-outline full-width download-trigger" data-platform="macOS (v1.0.2)">下載 macOS 版 (.dmg)</button>
+          </div>
+        </div>
+        <p id="download-status" class="download-status"></p>
+      </div>
+    </section>
+
+    <!-- 5. 聯絡方式 (Contact) -->
+    <section id="contact" class="section border-top">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-num">04</span>
+          <h2>聯絡方式</h2>
+        </div>
+        <div class="contact-layout">
+          <div class="contact-info">
+            <p>有任何遊戲回饋、Bug 回報或合作洽談，歡迎透過表單留言或直接聯繫開發團隊。</p>
+            <div class="contact-links">
+              <p><span>EMAIL</span> contact@islandia-game.dev</p>
+              <p><span>GITHUB</span> github.com/username/game-showcase</p>
+              <p><span>DISCORD</span> discord.gg/islandia</p>
+            </div>
+          </div>
+
+          <form id="contact-form" class="contact-form">
+            <div class="form-group">
+              <label for="name">稱呼</label>
+              <input type="text" id="name" required placeholder="請輸入你的名字">
+            </div>
+            <div class="form-group">
+              <label for="email">電子信箱</label>
+              <input type="email" id="email" required placeholder="name@example.com">
+            </div>
+            <div class="form-group">
+              <label for="message">訊息內容</label>
+              <textarea id="message" rows="4" required placeholder="請輸入想對開發者說的話..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">送出訊息</button>
+            <p id="form-result" class="form-result"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 ISLANDIA GAME STUDIO. ALL RIGHTS RESERVED.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
